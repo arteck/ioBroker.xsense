@@ -198,6 +198,7 @@
     },
     "dataSource": "poll",
     "mode": "daemon",
+    "declareUsedResources": true,
     "connectionType": "cloud",
     "adminUI": {
       "config": "json",
