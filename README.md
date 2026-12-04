@@ -113,6 +113,9 @@ or if you have a VM on proxmox check your CPU settings
 
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice
+
 ### 0.6.10 (2026-11-15)
 * (arteck) fixed forceReason
 
