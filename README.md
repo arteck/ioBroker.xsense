@@ -113,7 +113,7 @@ or if you have a VM on proxmox check your CPU settings
 
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.6.11 (2026-12-06)
 * (@GermanBluefox) The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice
 
 ### 0.6.10 (2026-11-15)
@@ -132,10 +132,6 @@ or if you have a VM on proxmox check your CPU settings
 * (arteck) update new Devices
 * (arteck) add fire_drill_alarm for devices that support it
 * (arteck) add mute_alarm for devices that support it
-
-### 0.6.6 (2026-09-30)
-* (arteck) Dependencies have been updated
-* (arteck) fix internal mqtt with node 24
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

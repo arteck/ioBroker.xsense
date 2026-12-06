@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "xsense",
-    "version": "0.6.10",
+    "version": "0.6.11",
     "news": {
+      "0.6.11": {
+        "en": "The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice",
+        "de": "Der interne MQTT-Server wird an js-controller 8 gemeldet, der warnt, wenn er zweimal benutzt wird",
+        "ru": "Порт внутреннего сервера MQTT передается в js-controller 8, который предупреждает, если порт используется дважды",
+        "pt": "A porta do servidor MQTT interno é reportada ao js-controller 8, que avisa quando usada duas vezes",
+        "nl": "De poort van de interne MQTT-server wordt gerapporteerd aan js-controller 8, die waarschuwt wanneer een poort twee keer wordt gebruikt",
+        "fr": "Le port du serveur MQTT interne est signalé à js-controller 8, qui avertit en cas de double utilisation",
+        "it": "La porta del server MQTT interno è segnalata a js-controller 8, che avvisa se una porta è usata due volte",
+        "es": "El puerto del servidor MQTT interno se envía al js-controller 8, que avisa cuando un puerto se usa dos veces",
+        "pl": "Port wewnętrznego serwera MQTT jest zgłaszany do js-controller 8, który ostrzega, gdy port jest używany dwukrotnie",
+        "uk": "Порт внутрішнього сервера MQTT повідомляється на js-controller 8, який попереджає, коли порт використовується двічі",
+        "zh-cn": "内部 MQTT 服务器的端口报告给 js-controller 8，当一个端口被两次使用时，它会发出警告"
+      },
       "0.6.10": {
         "en": "fixed forceReason",
         "de": "fester Grund",
@@ -80,19 +93,6 @@
         "pl": "poprawka asynchroniczna\nnapraw informacje o baterii\nnaprawa osieroconych stanów bez folderu domowego z wiadomości MQTT dla stacji jeszcze nieznanych (wyścig startowy i nowo dodane urządzenia)",
         "uk": "виправлення асинхронності\nвиправити інформацію про батарею\nвиправлено осиротілі стани без папки \"house\" з повідомлень MQTT для станцій, які ще не відомі (перегони при запуску та щойно додані пристрої)",
         "zh-cn": "异步修复\n修复电池信息\n修复 MQTT 消息中缺少 house 文件夹的孤立状态，这些状态对应于尚未识别的站点（启动竞争和新添加的设备）。"
-      },
-      "0.6.4": {
-        "en": "Dependencies have been updated",
-        "de": "Die Abhängigkeiten wurden aktualisiert.",
-        "ru": "Зависимости обновлены.",
-        "pt": "As dependências foram atualizadas.",
-        "nl": "Afhankelijkheden zijn bijgewerkt.",
-        "fr": "Les dépendances ont été mises à jour",
-        "it": "Le dipendenze sono state aggiornate",
-        "es": "Se han actualizado las dependencias.",
-        "pl": "Zaktualizowano zależności",
-        "uk": "Залежності оновлено",
-        "zh-cn": "依赖项已更新"
       }
     },
     "titleLang": {
