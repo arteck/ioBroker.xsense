@@ -27,7 +27,7 @@
   "dependencies": {
     "@aws-sdk/client-cognito-identity-provider": "^3.1166.0",
     "@iobroker/adapter-core": "^3.4.3",
-    "@iobroker/dm-utils": "^3.2.1",
+    "@iobroker/dm-utils": "^3.2.2",
     "aedes": "^1.2.0",
     "amazon-cognito-identity-js": "^6.3.21",
     "mqtt": "^5.16.1",
