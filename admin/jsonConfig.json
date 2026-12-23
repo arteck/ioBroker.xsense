@@ -113,6 +113,17 @@
                     "lg": 4,
                     "xl": 4
                 },
+                "tempLiveUpdate": {
+                    "type": "checkbox",
+                    "label": "Request live temperature and humidity values",
+                    "help": "For STH0A/STH0B/STH51, send an appTempData request before polling the device shadow.",
+                    "default": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
                 "spacer02": {
                   "type": "staticText",
                   "text": "",

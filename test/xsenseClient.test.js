@@ -236,6 +236,39 @@ describe('XSenseClient – parseReported()', () => {
         assert.equal(device.online, true);
     });
 
+    it('normalisiert activate und isOpen zu Booleans', () => {
+        const c = new XSenseClient(mockLog());
+        const device = {deviceId: 'd1', serial: 'DEV001', type: 'SDS0A', online: true, data: {}};
+        const station = makeStation({d1: device});
+        c.parseReported(station, {DEV001: {activate: '1', isOpen: 1}});
+        assert.equal(device.data.activate, true);
+        assert.equal(device.data.isOpen, true);
+    });
+
+    it('ermittelt den Thermometertyp vor dem Mapping', () => {
+        const c = new XSenseClient(mockLog());
+        const device = {deviceId: 'd1', serial: 'DEV001', type: null, online: true, data: {}};
+        const station = makeStation({d1: device});
+        c.parseReported(station, {DEV001: {type: 'STH0A', b: '5.7', c: '61.9', t: '20261223183000'}});
+        assert.equal(device.type, 'STH0A');
+        assert.equal(device.data.temperature, 5.7);
+        assert.equal(device.data.humidity, 61.9);
+    });
+
+    it('überschreibt ältere Messwerte nicht', () => {
+        const c = new XSenseClient(mockLog());
+        const device = {deviceId: 'd1', serial: 'DEV001', type: 'STH0A', online: true, data: {
+            temperature: 7.2,
+            humidity: 55,
+            time: '20261223190000',
+        }};
+        const station = makeStation({d1: device});
+        c.parseReported(station, {DEV001: {b: '5.7', c: '61.9', t: '20261223180000'}});
+        assert.equal(device.data.temperature, 7.2);
+        assert.equal(device.data.humidity, 55);
+        assert.equal(device.data.time, '20261223190000');
+    });
+
     it('merkt Alarmzustand der Station aus reported-Shadow', () => {
         const c = new XSenseClient(mockLog());
         const station = makeStation();
@@ -475,6 +508,28 @@ describe('XSenseClient – buildTemperatureUpdateRequest()', () => {
         const payload = JSON.parse(req.payload);
         assert.equal(payload.state.desired.deviceSN.length, 2);
     });
+
+    it('bietet STH0B als Live-Gerät an', () => {
+        const c = new XSenseClient(mockLog());
+        c.userId = 'u1';
+        const station = {serial: 'S1', devices: {d1: {serial: 'DEV1', type: 'STH0B'}}};
+        assert.ok(c.hasRealtimeDevices(station));
+        assert.ok(c.buildTemperatureUpdateRequest(station) !== null);
+    });
+
+    it('sendet appTempData auch direkt per REST', async () => {
+        const c = new XSenseClient(mockLog());
+        c.userId = 'u1';
+        let captured;
+        c.doThingShadow = async (station, topic, body) => {
+            captured = {station, topic, body};
+            return {ok: true};
+        };
+        const station = {serial: 'S1', type: 'SBS50', devices: {d1: {serial: 'DEV1', type: 'STH0A'}}};
+        assert.equal(await c.requestTemperatureUpdateRest(station), true);
+        assert.equal(captured.topic, '2nd_apptempdata');
+        assert.equal(captured.body.state.desired.shadow, 'appTempData');
+    });
 });
 
 // ─── Action-Definitionen (python entity_map.py) ─────────────────────────────
@@ -512,6 +567,18 @@ describe('resolveAction() / executeAction()', () => {
         assert.equal(captured.topic, '2nd_appmailmute');
         assert.deepEqual(captured.body.state.desired.extra, { silenceTime: '', setType: '' });
     });
+
+    it('nennt Testalarme nur als angefordert, nicht als bestätigt', async () => {
+        const { XSenseClient } = require('../lib/xsenseClient');
+        const c = new XSenseClient(mockLog());
+        c.userId = 'user-42';
+        c.doThingShadow = async () => ({state: {accepted: true}});
+
+        const station = {serial: 'BRIDGE001'};
+        const result = await c.executeAction(station, {serial: 'DEV001', type: 'XS0B-MR'}, 'test');
+
+        assert.equal(result, 'Testalarm angefordert für DEV001');
+    });
 });
 
 // ─── batInfoToPercent / rfLevelToString ──────────────────────────────────────
@@ -538,8 +605,9 @@ describe('STATE_SIGNAL Konstante', () => {
 });
 
 describe('REALTIME_DEVICE_TYPES', () => {
-    it('enthält STH51 und STH0A', () => {
+    it('enthält STH51, STH0A und STH0B', () => {
         assert.ok(REALTIME_DEVICE_TYPES.includes('STH51'));
         assert.ok(REALTIME_DEVICE_TYPES.includes('STH0A'));
+        assert.ok(REALTIME_DEVICE_TYPES.includes('STH0B'));
     });
 });

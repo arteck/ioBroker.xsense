@@ -150,6 +150,22 @@ describe('Json2iobXSense – setStateObject()', () => {
         assert.equal(adapter.states['devices.old.online'].val, false);
     });
 
+    it('stores numeric activate as boolean', async () => {
+        await j2i.setStateObject('devices.test.activate', 1);
+        assert.equal(adapter.objects['devices.test.activate'].common.type, 'boolean');
+        assert.equal(adapter.states['devices.test.activate'].val, true);
+
+        await j2i.setStateObject('devices.test.activate', 0);
+        assert.equal(adapter.states['devices.test.activate'].val, false);
+    });
+
+    it('migrates existing number-typed activate object to boolean', async () => {
+        adapter.objects['devices.old.activate'] = {type: 'state', common: {name: 'activate', type: 'number'}, native: {}};
+        await j2i.setStateObject('devices.old.activate', '1');
+        assert.equal(adapter.objects['devices.old.activate'].common.type, 'boolean');
+        assert.equal(adapter.states['devices.old.activate'].val, true);
+    });
+
     it('sets role indicator.reachable for online state', async () => {
         await j2i.setStateObject('devices.test.online', true);
         assert.equal(adapter.objects['devices.test.online'].common.role, 'indicator.reachable');

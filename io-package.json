@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "xsense",
-    "version": "0.6.11",
+    "version": "0.6.12",
     "news": {
+      "0.6.12": {
+        "en": "fixed [Climate values](https://github.com/arteck/ioBroker.xsense/issues/162)\nfixed [ignore other devices](https://github.com/arteck/ioBroker.xsense/issues/155)\nfixed [bool problem with activate dp](https://github.com/arteck/ioBroker.xsense/issues/171)\nfixed [issue after answer](https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "de": "Fest [Klimawerte] (https://github.com/arteck/ioBroker.xsense/issues/162)\nbehoben [Geräte ignorieren] (https://github.com/arteck/ioBroker.xsense/issues/155)\n[Bool Problem mit Activate DP] behoben (https://github.com/arteck/ioBroker.xsense/issues/171)\nbehoben [nach Antwort] (https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "ru": "фиксированные [Климатические значения] (https://github.com/arteck/ioBroker.xsense/issues/162)\nисправлено [игнорировать другие устройства] (https://github.com/arteck/ioBroker.xsense/issues/155)\nисправлено [проблема с книгой при активации dp] (https://github.com/arteck/ioBroker.xsense/issues/171)\nисправлено [проблема за ответом] (https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "pt": "fixo [Clima] (https://github.com/arteck/ioBroker.xsense/issues/162)\nfixo [ignore outros] (https://github.com/arteck/ioBroker.xsense/issues/155)\ncorrigido [erro ao ativar dp] (https://github.com/arteck/ioBroker.xsense/issues/171)\ncorrigido [erro após resposta] (https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "nl": "vaste [Klimaatwaarden] (https://github.com/arteck/ioBroker.xsense/issues/162)\nopgelost [negeer andere apparaten] (https://github.com/arteck/ioBroker.xsense/issues/155)\n[bool-probleem met activate dp] opgelost (https://github.com/arteck/ioBroker.xsense/issues/171)\n[probleem na antwoord] opgelost (https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "fr": "fixe [Valeurs climatiques] (https://github.com/arteck/ioBroker.xsense/issues/162)\nfixe [ignore les autres appareils] (https://github.com/arteck/ioBroker.xsense/issues/155)\ncorrigé [problème bool avec activate dp] (https://github.com/arteck/ioBroker.xsense/issues/171)\ncorrigé [problème après réponse] (https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "it": "fisso [valori climatici] (https://github.com/arteck/ioBroker.xsense/issues/162)\nfisso [ignora altri device] (https://github.com/arteck/ioBroker.xsense/issues/155)\nrisolto [bool con activate dp] (https://github.com/arteck/ioBroker.xsense/issues/171)\nrisolto [risposta dopo risposta] (https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "es": "fijo [valores climáticos] (https://github.com/arteck/ioBroker.xsense/issues/162)\nfijo [ignore otros dispositivos] (https://github.com/arteck/ioBroker.xsense/issues/155)\narreglado [problema bool al activar dp] (https://github.com/arteck/ioBroker.xsense/issues/171)\narreglado [tema tras respuesta] (https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "pl": "stałe [Wartości klimatyczne] (https://github.com/arteck/ioBroker.xsense/issues/162)\nnaprawiono [zignoruj inne urządzenia] (https://github.com/arteck/ioBroker.xsense/issues/155)\nnaprawiono [problem bool z aktywacją dp] (https://github.com/arteck/ioBroker.xsense/issues/171)\nnaprawiono [problem po odpowiedzi] (https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "uk": "фіксовані [кліматичні значення] (https://github.com/arteck/ioBroker.xsense/issues/162)\nвиправлено [ігнорувати інші пристрої] (https://github.com/arteck/ioBroker.xsense/issues/155)\nвиправлена [проблема bool з активацією dp] (https://github.com/arteck/ioBroker.xsense/issues/171)\nвиправлено [проблема після відповіді] (https://github.com/arteck/ioBroker.xsense/issues/170)",
+        "zh-cn": "固定 [气候值] (https://github.com/arteck/ioBroker.xsense/issues/162)\n已修复 [忽略其他设备] (https://github.com/arteck/ioBroker.xsense/issues/155)\n已修复 [激活 dp 时出现布尔问题] (https://github.com/arteck/ioBroker.xsense/issues/171)\n已修复 [一个又一个的问题] (https://github.com/arteck/ioBroker.xsense/issues/170)"
+      },
       "0.6.11": {
         "en": "The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice",
         "de": "Der interne MQTT-Server wird an js-controller 8 gemeldet, der warnt, wenn er zweimal benutzt wird",
@@ -80,19 +93,6 @@
         "pl": "Zależności zostały zaktualizowane\nnapraw wewnętrzny mqtt za pomocą węzła 24",
         "uk": "Залежності оновлено\nвиправлення внутрішнього mqtt з вузлом 24",
         "zh-cn": "依赖关系已更新\n使用节点 24 修复内部 mqtt"
-      },
-      "0.6.5": {
-        "en": "async fix\nfix battery info\nfix orphaned states without house folder from MQTT messages for stations not yet known (startup race and newly added devices)",
-        "de": "asynchrone Korrektur\nBatterieinformationen reparieren\nBehebung von verwaisten Zuständen ohne Hausordner aus MQTT-Nachrichten für noch unbekannte Stationen (Startrennen und neu hinzugefügte Geräte)",
-        "ru": "асинхронное исправление\nисправление информации о батарее\nИсправлена ошибка, из-за которой в сообщениях MQTT не отображалась папка \"дом\" для станций, которые еще неизвестны (проблема с запуском и добавление новых устройств).",
-        "pt": "correção assíncrona\ncorrigir informações da bateria\nCorrigir estados órfãos sem pasta \"house\" em mensagens MQTT para estações ainda desconhecidas (condição de inicialização e dispositivos recém-adicionados).",
-        "nl": "asynchrone oplossing\nBatterijgegevens corrigeren\nLos het probleem op van onbereikbare statussen zonder huismap in MQTT-berichten voor stations die nog niet bekend zijn (opstartproblemen en nieuw toegevoegde apparaten).",
-        "fr": "correction asynchrone\ninformations sur la batterie\nCorrection des états orphelins sans dossier de base provenant des messages MQTT pour les stations non encore connues (problèmes de démarrage et appareils nouvellement ajoutés).",
-        "it": "correzione asincrona\ninformazioni sulla batteria\nCorreggere gli stati orfani senza cartella di casa dai messaggi MQTT per le stazioni non ancora conosciute (startup race e dispositivi appena aggiunti)",
-        "es": "corrección asíncrona\ncorregir la información de la batería\nCorrige los estados huérfanos sin carpeta de inicio en los mensajes MQTT para estaciones aún desconocidas (carrera de inicio y dispositivos recién agregados).",
-        "pl": "poprawka asynchroniczna\nnapraw informacje o baterii\nnaprawa osieroconych stanów bez folderu domowego z wiadomości MQTT dla stacji jeszcze nieznanych (wyścig startowy i nowo dodane urządzenia)",
-        "uk": "виправлення асинхронності\nвиправити інформацію про батарею\nвиправлено осиротілі стани без папки \"house\" з повідомлень MQTT для станцій, які ще не відомі (перегони при запуску та щойно додані пристрої)",
-        "zh-cn": "异步修复\n修复电池信息\n修复 MQTT 消息中缺少 house 文件夹的孤立状态，这些状态对应于尚未识别的站点（启动竞争和新添加的设备）。"
       }
     },
     "titleLang": {
@@ -227,6 +227,7 @@
     "userEmail": "",
     "userPassword": "",
     "polltime": 300,
+    "tempLiveUpdate": true,
     "forceUpdate": false,
     "connectionType": "intmqtt",
     "baseTopic": "homeassistant/binary_sensor/#",

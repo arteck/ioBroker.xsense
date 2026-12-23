@@ -8,6 +8,8 @@ const DeviceController = require('./lib/deviceController').DeviceController;
 const mqtt = require('mqtt');
 const tools = require('./lib/tools');
 
+const TEMP_REPORT_WAIT_MS = 8000;
+
 global.fetch = require('node-fetch-commonjs');
 
 // ─── Modul-globale MQTT-Objekte ───────────────────────────────────────────────
@@ -179,6 +181,27 @@ class XSenseAdapter extends utils.Adapter {
             // Alle Geräte laden (Struktur, Serials, Namen)
             await this.xsenseClient.loadAll();
 
+            const tempStations = new Set();
+            if (this.config.tempLiveUpdate !== false) {
+                for (const house of Object.values(this.xsenseClient.houses)) {
+                    for (const station of Object.values(house.stations)) {
+                        if (!this.xsenseClient.hasRealtimeDevices(station)) {
+                            continue;
+                        }
+                        try {
+                            if (await this.xsenseClient.requestTemperatureUpdateRest(station)) {
+                                tempStations.add(station.serial);
+                            }
+                        } catch (e) {
+                            this.log.warn(`[XSense] Temperatur-Abruf für Station ${station.serial} Fehler: ${e.message}`);
+                        }
+                    }
+                }
+                if (tempStations.size > 0) {
+                    await this.delay(TEMP_REPORT_WAIT_MS);
+                }
+            }
+
             // MQTT-Topics nachziehen falls neue Stationen hinzukamen
             if (mqttClient && !mqttClient.closed) {
                 this.subscribeMqttTopics();
@@ -213,7 +236,7 @@ class XSenseAdapter extends utils.Adapter {
                         }
                     }
 
-                    const shouldFetchShadow = forceFullRefresh || !mqttActive;
+                    const shouldFetchShadow = forceFullRefresh || !mqttActive || tempStations.has(station.serial);
                     if (shouldFetchShadow) {
                         try {
                             await this.xsenseClient.getState(station);
@@ -303,13 +326,6 @@ class XSenseAdapter extends utils.Adapter {
             const messageObj = JSON.parse(message);
             this.log.debug(`[XSense] MQTT Message: ${JSON.stringify(messageObj)}`);
 
-            if (!messageObj.topic.includes('SBS50')) {
-                this.log.error(
-                    `[XSense] SBS50 nicht im Topic: ${messageObj.topic}. Prüfe ob eine SBS50-Bridge konfiguriert ist.`,
-                );
-                return;
-            }
-
             const suffix = await this.getTopicSuffix(messageObj.topic);
 
             switch (suffix) {
@@ -323,7 +339,7 @@ class XSenseAdapter extends utils.Adapter {
                     const attribute = mTopic?.[3] ?? null;
 
                     if (!bridgeId || !deviceId || !attribute) {
-                        this.log.warn(`[XSense] Topic konnte nicht geparst werden: ${messageObj.topic}`);
+                        this.log.debug(`[XSense] Fremdes oder nicht unterstütztes MQTT-Topic ignoriert: ${messageObj.topic}`);
                         return;
                     }
 
@@ -562,7 +578,7 @@ class XSenseAdapter extends utils.Adapter {
                         async () => await this.xsenseClient.testAlarm(deviceSerial),
                     );
                     if (mqttSent === true) {
-                        this.setActionMessage(stateId, `Testalarm per MQTT ausgelöst für ${device.serial}`);
+                        this.setActionMessage(stateId, `Testalarm per MQTT angefordert für ${device.serial}`);
                         return;
                     }
                     const result = typeof mqttSent === 'string' ? mqttSent : await this.xsenseClient.testAlarm(deviceSerial);
@@ -676,7 +692,7 @@ class XSenseAdapter extends utils.Adapter {
                         async () => await this.xsenseClient.fireDrillAlarm(deviceSerial),
                     );
                     if (mqttSent === true) {
-                        this.setActionMessage(stateId, `Feuer-Übungsalarm per MQTT ausgelöst für ${device.serial}`);
+                        this.setActionMessage(stateId, `Feuer-Übungsalarm per MQTT angefordert für ${device.serial}`);
                         return;
                     }
                     const result = typeof mqttSent === 'string' ? mqttSent : await this.xsenseClient.fireDrillAlarm(deviceSerial);
@@ -881,7 +897,8 @@ class XSenseAdapter extends utils.Adapter {
                 this._mqttTemperatureRequests.clear();
                 this._baseTopicReplayed = false;
 
-                // Legacy baseTopic (SBS50-Bridge direkt)
+                // Legacy-Topic für Home Assistant. Fremde Geräte werden nach dem
+                // SBS50-Topicformat gefiltert, nicht über eine ESPHome-Sonderbehandlung.
                 if (this.config.baseTopic) {
                     this.mqttSubscribeOncetates(this.config.baseTopic);
                 }
@@ -1032,11 +1049,6 @@ class XSenseAdapter extends utils.Adapter {
                 if (!req) {
                     continue;
                 }
-
-                if (this._mqttTemperatureRequests.has(req.topic)) {
-                    continue;
-                }
-                this._mqttTemperatureRequests.add(req.topic);
 
                 mqttClient.publish(req.topic, req.payload, {qos: 0, retain: false}, err => {
                     if (err) {

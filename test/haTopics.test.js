@@ -271,6 +271,13 @@ describe('parseTopicParts – echte HA-Topic-Segmente', () => {
         const result = parseTopicParts('binary_sensor/OtherDevice/OtherDevice_battery/state');
         assert.equal(result.bridgeId, null);
     });
+
+    it('ignoriert ESPHome-TOPIC statt es als SBS50 zu behandeln', () => {
+        const result = parseTopicParts('binary_sensor/esphome_keller/esphome_keller_battery/state');
+        assert.equal(result.bridgeId, null);
+        assert.equal(result.deviceId, null);
+        assert.equal(result.attribute, null);
+    });
 });
 
 // ═════════════════════════════════════════════════════════════════════════════
