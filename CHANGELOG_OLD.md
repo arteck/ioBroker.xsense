@@ -1,4 +1,9 @@
 # Older changes
+## 0.6.8 (2026-10-25)
+* (arteck) Dependencies have been updated
+* (arteck) add SBS50-Alarmstatus
+* (arteck) more MQTT messages from devices
+
 ## 0.6.7 (2026-10-20)
 * (arteck) Dependencies have been updated
 * (arteck) update new Devices

@@ -113,6 +113,9 @@ or if you have a VM on proxmox check your CPU settings
 
 
 ## Changelog
+### 0.6.13 (2026-12-23)
+* (arteck) fixed authenticateUser
+
 ### 0.6.12 (2026-12-23)
 * (arteck) fixed [Climate values](https://github.com/arteck/ioBroker.xsense/issues/162)
 * (arteck) fixed [ignore other devices](https://github.com/arteck/ioBroker.xsense/issues/155)
@@ -127,11 +130,6 @@ or if you have a VM on proxmox check your CPU settings
 
 ### 0.6.9 (2026-11-07)
 * (arteck) fix for arm disarm
-
-### 0.6.8 (2026-10-25)
-* (arteck) Dependencies have been updated
-* (arteck) add SBS50-Alarmstatus
-* (arteck) more MQTT messages from devices
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
